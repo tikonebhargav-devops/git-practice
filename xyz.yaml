@@ -1,0 +1,268 @@
+## pod
+
+apiVersion: v1
+kind: Pod
+metadata: 
+    name: my-pod
+    labels:
+        env: prod
+spec: 
+    containers: 
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+
+
+##ClusterIP
+
+apiVersion: v1
+kind: Service
+metadata:
+    name: my-cip
+spec:
+    selector: 
+        env: prod
+    type: ClusterIP
+    ports: 
+        - protocol: TCP
+          port: 80
+          targetPort: 80
+
+
+##NodePort
+
+apiVersion: v1
+kind: Service
+metadata:
+    name: my-NodePort
+spec: 
+    selector: 
+        env: prod
+    type: NodePort
+    ports:
+        - protocol: TCP
+          port: 80
+          nodePort: 31000
+
+
+##LoadBalancer
+
+apiVersion: v1
+kind: Service
+metadata: 
+    name: my-lb
+spec: 
+    selector:
+        env: prod
+    type: LoadBalancer
+    ports:
+        - protocol: TCP
+          port: 80
+          targetPort: 80
+
+
+##3containers
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: multi-container-pod
+    labels:
+        app: multi-demo
+spec:
+    containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 8080
+        
+        - name: apache2
+          image: httpd:latest
+          ports:
+            - containerPort: 80
+
+        - name: redis
+          image: redis:latest
+          ports:
+            - containerPort: 6379
+
+
+## ReplicationController
+
+
+apiVersion: v1
+kind: ReplicationController
+metadata:
+    name: my-rc
+spec:
+    replicas: 5
+    selector:
+        app: nginx
+    template:
+        metadata:
+            name: nginx
+            labels:
+                app: nginx
+        spec:
+            containers:
+                - name: nginx
+                  image: nginx:latest
+                  ports:
+                    - containerPort: 80
+
+
+## ReplicationSet
+
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+    name: my-rs
+spec:
+    replicas: 3
+    selector:
+        matchExpressions :
+            - {key: app, operator:In, values: [nginx]}
+    template:
+        metadata: 
+            name: nginx
+            labels:
+                app: nginx
+        spec:
+            containers:
+                - name: nginx
+                  image: nginx:latest
+                  ports:
+                    - containerPort: 80 
+
+
+## Deployment
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: my-deploy 
+spec:
+    replicas: 3        
+    selector:
+        matchLabels:
+            app: nginx
+    template:
+        metadata:
+            name: nginx
+            labels:
+                app: nginx
+        spec:
+            containers: 
+                - name: nginx
+                  image: nginx:latest
+                  ports:
+                    - containerPort: 80
+
+
+##StatefulSet
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+    name: my-sts
+spec:
+    replicas: 3
+    selector:
+        matchLabels:
+            app: mysql
+    template:
+        metadata:
+            name: mysql
+            labels:
+                app: mysql
+        spec:
+            containers:
+                - name: mysql
+                  image: mysql
+                  ports:
+                    - containerPort: 3306
+                  env:
+                    - name: MYSQL_ROOT_PASSWORD
+                      value: "redhat123"
+
+
+## DaemonSet
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+    name: my-dmn
+spec:
+    selector:
+        matchLabels:
+            app: nginx
+    template:
+        metadata:
+            name: nginx
+            labels:
+                app: nginx
+        spec:
+            containers:
+                - name: nginx
+                  image: fluentd
+                  ports:
+                    - containerPort: 80
+
+
+
+##configMap
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: my-config
+data:
+    USERNAME: admin
+
+
+##Secret
+
+apiVersion: v1
+kind: Secret
+metadata:
+    name: my-secret 
+data: 
+    PASSWORD: LW0gcmVkaGF0MTIzCg==
+
+
+##StatefulSet with env variable from configMap and secret
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+    name: my-sts
+spec:
+    replicas: 3
+    selector:
+        matchLabels:
+            app: mysql
+    template:
+        metadata:
+            name: mysql
+            labels:
+                app: mysql
+        spec:
+            containers:
+                - name: mysql
+                  image: mysql
+                  ports:
+                    - containerPort: 3306
+                  env:
+                    - name: MYSQL_USERNAME
+                      valueFrom:
+                        secretKeyRef:
+                          name: my-config
+                          key: USERNAME
+                    - name: MYSQL_ROOT_PASSWORD
+                      valueFrom:
+                        secretKeyRef:
+                          name: my-secret
+                          key: PASSWORD
+
+                          
