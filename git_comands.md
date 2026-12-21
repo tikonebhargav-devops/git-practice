@@ -8,4 +8,8 @@ git init
  - 
  git restore 
  - 
- git
+ git log
+ -
+ git checkout
+ -
+ git 
