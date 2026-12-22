@@ -87,6 +87,20 @@ spec:
           ports:
             - containerPort: 6379
 
+##headless service
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-headless-svc
+spec:
+  clusterIP: None            # this one line makes it headless
+  selector:
+    app: my-app
+  ports:
+    - port: 80
+      targetPort: 80
+
 
 ## ReplicationController
 
@@ -265,4 +279,5 @@ spec:
                           name: my-secret
                           key: PASSWORD
 
-                          
+
+
