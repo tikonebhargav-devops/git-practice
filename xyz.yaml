@@ -334,3 +334,23 @@ spec:
   storageClassName: rohit   
   volumeName: my-vol   
 
+## pod with pvc
+
+apiVersion: v1   
+kind: Pod        
+metadata: 
+  name: my-pod   
+spec:
+  containers:
+    - name: nginx  
+      image: nginx:latest   
+      ports:
+        - containerPort: 80   
+      volumeMounts:   
+        - mountPath: "/usr/share/nginx/html"   
+          name: my-vol   
+  volumes:   
+    - name: my-vol   
+      persistentVolumeClaim:
+        claimName: my-pvc   
+ 
