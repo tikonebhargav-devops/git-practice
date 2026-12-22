@@ -11,4 +11,4 @@ resource "aws_instance" "b80" {
     tags = {
         Name = "b80"
     }
-}
+} 
