@@ -102,6 +102,17 @@ spec:
       targetPort: 80
 
 
+## externalName service
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: external-db
+spec:
+  type: ExternalName
+  externalName: mydb.abc123.ap-south-1.rds.amazonaws.com   # DNS name, not an IP
+
+
 ## ReplicationController
 
 
@@ -280,4 +291,7 @@ spec:
                           key: PASSWORD
 
 
+
+
+## persistentVolume
 
