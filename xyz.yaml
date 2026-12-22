@@ -295,3 +295,25 @@ spec:
 
 ## persistentVolume
 
+apiVersion: v1   
+kind: PersistentVolume   
+metadata: 
+    name: my-vol   
+spec: 
+  capacity: 
+    storage: 5Gi   
+  volumeMode: Filesystem   
+  accessModes:
+      - ReadWriteOnce   
+  persistentVolumeReclaimPolicy: Retain  
+  storageClassName: rohit   
+  local:
+    path: /mnt/data  
+     
+  nodeAffinity:   # Ensures the PV is only available on a specific node
+    required:
+      nodeSelectorTerms: 
+        - matchExpressions:
+            - key: kubernetes.io/hostname   
+              operator: In                  
+              values: ["controlplane"]      
